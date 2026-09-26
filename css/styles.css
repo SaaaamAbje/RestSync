@@ -1,3 +1,9 @@
+/* ==========================================================================
+   AETERNA MEMORIAL SERVICES - DESIGN SYSTEM & STYLESHEET
+   Phase 1, Phase 2, Phase 3 & Phase 4 (Full Client & Parlor Management Suite)
+   Aesthetics: Modern, Dignified, Respectful, Reassuring
+   ========================================================================== */
+
 :root {
   /* Core Color Palette */
   --bg-canvas: #F8F6F1;
@@ -300,7 +306,7 @@ img { max-width: 100%; height: auto; display: block; }
   background-color: var(--bg-surface);
   border-bottom: 1px solid var(--border-light);
   position: sticky;
-  top: 33px;
+  top: 0;
   z-index: 1000;
   backdrop-filter: blur(8px);
 }
@@ -1045,4 +1051,268 @@ img { max-width: 100%; height: auto; display: block; }
   .hero-actions .btn { width: 100%; }
   .card-header-bar { flex-direction: column; }
   .stage-controller-box { min-width: 100%; }
+}
+
+
+/* ==========================================================================
+   REALISTIC AUTHENTICATION & LOGIN SCREENS (CLIENT & ADMIN)
+   ========================================================================== */
+
+/* Full-Screen Immersive Auth Backdrop */
+.auth-page-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  background: radial-gradient(circle at 50% 20%, #1A2634 0%, #0F1722 70%, #0A0F17 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.auth-page-wrapper::before {
+  content: '';
+  position: absolute;
+  top: -150px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(158, 116, 68, 0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* Card Container */
+.auth-elevated-card {
+  background: rgba(255, 255, 255, 0.98);
+  border: 1px solid rgba(228, 223, 213, 0.8);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.1);
+  width: 100%;
+  max-width: 460px;
+  padding: 40px 36px;
+  position: relative;
+  z-index: 2;
+  backdrop-filter: blur(10px);
+}
+
+.admin-auth-elevated-card {
+  background: #151E27;
+  border: 1px solid rgba(158, 116, 68, 0.35);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5), 0 0 30px rgba(158, 116, 68, 0.1);
+  color: #FFFFFF;
+}
+
+/* Brand Header */
+.auth-brand-center {
+  text-align: center;
+  margin-bottom: 26px;
+}
+
+.auth-logo-badge {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-sm);
+  background: var(--color-navy);
+  color: var(--color-gold);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+  box-shadow: 0 4px 12px rgba(21, 30, 39, 0.2);
+}
+
+.admin-auth-elevated-card .auth-logo-badge {
+  background: rgba(158, 116, 68, 0.18);
+  color: var(--color-gold);
+  border: 1px solid rgba(158, 116, 68, 0.4);
+}
+
+.auth-main-title {
+  font-family: var(--font-serif);
+  font-size: 1.85rem;
+  font-weight: 600;
+  color: var(--color-navy);
+  margin-bottom: 4px;
+  line-height: 1.2;
+}
+
+.admin-auth-elevated-card .auth-main-title {
+  color: #FFFFFF;
+}
+
+.auth-sub-desc {
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.admin-auth-elevated-card .auth-sub-desc {
+  color: #94A3B8;
+}
+
+.auth-portal-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-gold);
+  background: rgba(158, 116, 68, 0.1);
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  margin-bottom: 8px;
+}
+
+/* Form Styling */
+.auth-input-wrap {
+  position: relative;
+}
+
+.auth-input-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.auth-input-wrap .form-control {
+  padding-left: 38px;
+}
+
+.admin-auth-elevated-card .form-control {
+  background: #0F1722;
+  border-color: #2D3B48;
+  color: #FFFFFF;
+}
+
+.admin-auth-elevated-card .form-control:focus {
+  border-color: var(--color-gold);
+  box-shadow: 0 0 0 3px rgba(158, 116, 68, 0.2);
+}
+
+.admin-auth-elevated-card .form-label {
+  color: #E2E8F0;
+}
+
+/* Demo Credential Box */
+.auth-demo-box {
+  background: #F4F6F8;
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.admin-auth-elevated-card .auth-demo-box {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.auth-demo-text {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.admin-auth-elevated-card .auth-demo-text {
+  color: #CBD5E1;
+}
+
+.auth-demo-btn {
+  background: var(--color-navy);
+  color: #FFFFFF;
+  border: none;
+  border-radius: var(--radius-xs);
+  padding: 4px 9px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all var(--transition-fast);
+}
+
+.auth-demo-btn:hover {
+  background: var(--color-navy-hover);
+}
+
+.admin-auth-elevated-card .auth-demo-btn {
+  background: var(--color-gold);
+  color: #151E27;
+}
+
+.admin-auth-elevated-card .auth-demo-btn:hover {
+  background: var(--color-gold-hover);
+}
+
+/* Security & Footer Links */
+.auth-bottom-links {
+  text-align: center;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-light);
+}
+
+.admin-auth-elevated-card .auth-bottom-links {
+  border-top-color: rgba(255, 255, 255, 0.1);
+}
+
+.auth-helpline-notice {
+  background: #FAF8F5;
+  border-radius: var(--radius-sm);
+  padding: 10px;
+  text-align: center;
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  margin-top: 16px;
+}
+
+.admin-auth-elevated-card .auth-helpline-notice {
+  background: rgba(0, 0, 0, 0.25);
+  color: #94A3B8;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.auth-security-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 18px;
+}
+
+.admin-auth-elevated-card .auth-security-badge {
+  color: #64748B;
+}
+
+.auth-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-navy);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.auth-back-link:hover {
+  color: var(--color-gold);
+}
+
+.admin-auth-elevated-card .auth-back-link {
+  color: #94A3B8;
+}
+
+.admin-auth-elevated-card .auth-back-link:hover {
+  color: #FFFFFF;
 }

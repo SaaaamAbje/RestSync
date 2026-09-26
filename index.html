@@ -12,265 +12,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   
   <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .app-header { top: 0 !important; }
+  </style>
 </head>
 <body class="theme-light">
-  <!-- Top Prototype Helper Bar (For Thesis/Capstone Evaluation & Quick Navigation) -->
-  <div class="prototype-bar" id="prototypeBar">
-    <div class="prototype-bar-inner">
-      <div class="prototype-tag">
-        <span class="pulse-indicator"></span>
-        <span class="tag-label">RestSync System Prototype</span>
-      </div>
-      <div class="prototype-nav">
-        <!-- Client Phase 1 -->
-        <span class="proto-nav-label">Phase 1 Client:</span>
-        <div class="proto-buttons">
-          <button class="proto-btn active" data-screen="landing">1. Landing</button>
-          <button class="proto-btn" data-screen="login">2. Login</button>
-          <button class="proto-btn" data-screen="dashboard">3. Dashboard</button>
-          <button class="proto-btn" data-screen="packages">4. Packages</button>
-          <button class="proto-btn" data-screen="package-details">5. Details</button>
-          <button class="proto-btn" data-screen="customize">6. Customizer</button>
-          <button class="proto-btn" data-screen="schedule">7. Schedule</button>
-          <button class="proto-btn" data-screen="arrangement-details">8. Form</button>
-        </div>
-
-        <!-- Client Phase 2 -->
-        <span class="proto-nav-label ml-2">Phase 2 Client:</span>
-        <div class="proto-buttons">
-          <button class="proto-btn" data-screen="family-members">9. Family</button>
-          <button class="proto-btn" data-screen="booking-summary">10. Summary</button>
-          <button class="proto-btn" data-screen="billing">11. Billing</button>
-          <button class="proto-btn" data-screen="digital-signoff">12. Sign-off</button>
-          <button class="proto-btn" data-screen="confirmation">13. Confirm</button>
-          <button class="proto-btn" data-screen="arrangement-tracking">14. Tracking</button>
-          <button class="proto-btn" data-screen="booking-history">15. History</button>
-          <button class="proto-btn" data-screen="notifications">16. Notifs</button>
-          <button class="proto-btn" data-screen="profile">17. Profile</button>
-        </div>
-
-        <!-- Admin Phase 3 -->
-        <span class="proto-nav-label ml-2 text-gold">Phase 3 Admin:</span>
-        <div class="proto-buttons admin-proto-buttons">
-          <button class="proto-btn proto-btn-admin" data-screen="admin-login">18. Admin Login</button>
-          <button class="proto-btn proto-btn-admin" data-screen="admin-dashboard">19. Admin Dash</button>
-          <button class="proto-btn proto-btn-admin" data-screen="admin-bookings">20. Bookings</button>
-          <button class="proto-btn proto-btn-admin" data-screen="admin-booking-details">21. Dossier</button>
-          <button class="proto-btn proto-btn-admin" data-screen="admin-calendar">22. Sched Cal</button>
-        </div>
-
-        <!-- Admin Phase 4 -->
-        <span class="proto-nav-label ml-2 text-sage font-bold">Phase 4 Management:</span>
-        <div class="proto-buttons admin-proto-buttons">
-          <button class="proto-btn proto-btn-admin" data-screen="admin-inventory">23. Inventory</button>
-          <button class="proto-btn proto-btn-admin" data-screen="admin-packages">24. Packages</button>
-          <button class="proto-btn proto-btn-admin" data-screen="admin-clients">25. Clients</button>
-          <button class="proto-btn proto-btn-admin" data-screen="admin-billing">26. Master Bill</button>
-          <button class="proto-btn proto-btn-admin" data-screen="admin-reports">27. Reports</button>
-          <button class="proto-btn proto-btn-admin" data-screen="admin-settings">28. Settings</button>
-        </div>
-      </div>
-      <button class="proto-reset-btn" id="btnResetDemo" title="Reset arrangement state to default">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
-        <span>Reset Data</span>
-      </button>
-    </div>
-  </div>
-
-  <!-- Main Application Header (Client Portal Mode) -->
-  <header class="app-header" id="appHeader">
-    <div class="container header-container">
-      <a href="#landing" class="brand-logo" id="logoLink" onclick="navigateToScreen('landing'); return false;">
-        <div class="brand-symbol">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
-            <path d="M12 2L12 22M2 12L22 12"/>
-            <circle cx="12" cy="12" r="7" stroke-dasharray="2 2"/>
-          </svg>
-        </div>
-        <div class="brand-text">
-          <span class="brand-name">RestSync</span>
-          <span class="brand-sub">Memorial Services & Parlor</span>
-        </div>
-      </a>
-
-      <!-- Desktop Navigation Links -->
-      <nav class="main-nav" id="mainNav">
-        <a href="#landing" class="nav-link" data-screen="landing">Home</a>
-        <a href="#packages" class="nav-link" data-screen="packages">Services & Packages</a>
-        <a href="#tracking" class="nav-link" data-screen="arrangement-tracking">Live Tracking</a>
-        <a href="#dashboard" class="nav-link" data-screen="dashboard">Client Dashboard</a>
-      </nav>
-
-      <!-- Header Actions / User Profile -->
-      <div class="header-actions">
-        <!-- Switch to Admin Portal Button -->
-        <button class="btn btn-outline-subtle btn-sm portal-switch-btn" onclick="navigateToScreen('admin-dashboard')">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-          <span>Staff / Admin</span>
-        </button>
-
-        <!-- Guest State -->
-        <div class="guest-actions hidden" id="guestActions">
-          <button class="btn btn-ghost" id="btnNavLogin" data-screen="login">Log In</button>
-          <button class="btn btn-primary" id="btnNavStart" data-screen="packages">Start an Arrangement</button>
-        </div>
-
-        <!-- Authenticated State -->
-        <div class="auth-actions" id="authActions">
-          <button class="btn-icon header-notif-btn" id="btnHeaderNotifs" data-screen="notifications" title="Notifications">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-            <span class="notif-badge-dot"></span>
-          </button>
-          <div class="user-profile-menu clickable" onclick="navigateToScreen('profile')" title="View Client Profile">
-            <div class="avatar-circle">MS</div>
-            <span class="user-name">Maria Santos</span>
-          </div>
-          <button class="btn-icon" id="btnLogout" title="Log Out">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-          </button>
-        </div>
-
-        <!-- Mobile Menu Toggle -->
-        <button class="mobile-toggle" id="mobileMenuBtn" aria-label="Toggle menu">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- Admin Sub-Navigation Bar (Active when in Admin screens) -->
-  <nav class="admin-top-nav hidden" id="adminTopNav">
-    <div class="container admin-nav-inner">
-      <div class="admin-nav-left">
-        <span class="admin-portal-badge">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          <span>Parlor Management</span>
-        </span>
-        <div class="admin-nav-links">
-          <a href="#admin-dashboard" class="admin-nav-item active" data-screen="admin-dashboard">Dashboard</a>
-          <a href="#admin-bookings" class="admin-nav-item" data-screen="admin-bookings">Bookings</a>
-          <a href="#admin-booking-details" class="admin-nav-item" data-screen="admin-booking-details">Dossier</a>
-          <a href="#admin-calendar" class="admin-nav-item" data-screen="admin-calendar">Calendar</a>
-          <a href="#admin-inventory" class="admin-nav-item" data-screen="admin-inventory">Inventory</a>
-          <a href="#admin-packages" class="admin-nav-item" data-screen="admin-packages">Packages</a>
-          <a href="#admin-clients" class="admin-nav-item" data-screen="admin-clients">Clients</a>
-          <a href="#admin-billing" class="admin-nav-item" data-screen="admin-billing">Billing</a>
-          <a href="#admin-reports" class="admin-nav-item" data-screen="admin-reports">Reports</a>
-          <a href="#admin-settings" class="admin-nav-item" data-screen="admin-settings">Settings</a>
-        </div>
-      </div>
-      <div class="admin-nav-right">
-        <div class="admin-staff-chip">
-          <div class="avatar-circle bg-navy">FC</div>
-          <div>
-            <strong class="text-xs text-navy block">Francis Carreon</strong>
-            <span class="text-xs text-muted block">Senior Director</span>
-          </div>
-        </div>
-        <button class="btn btn-ghost btn-sm" onclick="navigateToScreen('dashboard')" title="Return to Client Portal">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-          <span>Client View</span>
-        </button>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Mobile Drawer -->
-  <div class="mobile-drawer" id="mobileDrawer">
-    <div class="drawer-header">
-      <div class="brand-text">
-        <span class="brand-name">RestSync</span>
-        <span class="brand-sub">Memorial Services</span>
-      </div>
-      <button class="drawer-close" id="drawerCloseBtn">&times;</button>
-    </div>
-    <nav class="drawer-nav">
-      <span class="drawer-section-label">Client Portal</span>
-      <a href="#landing" class="drawer-link" data-screen="landing">Home</a>
-      <a href="#packages" class="drawer-link" data-screen="packages">Explore Packages</a>
-      <a href="#dashboard" class="drawer-link" data-screen="dashboard">Client Dashboard</a>
-      <a href="#family" class="drawer-link" data-screen="family-members">Family Collaboration</a>
-      <a href="#tracking" class="drawer-link" data-screen="arrangement-tracking">Arrangement Tracking</a>
-      <a href="#history" class="drawer-link" data-screen="booking-history">Booking History</a>
-      <a href="#profile" class="drawer-link" data-screen="profile">Client Profile</a>
-      
-      <span class="drawer-section-label mt-4">Parlor Administration</span>
-      <a href="#admin-dashboard" class="drawer-link text-gold" data-screen="admin-dashboard">Admin Dashboard</a>
-      <a href="#admin-bookings" class="drawer-link" data-screen="admin-bookings">Bookings Management</a>
-      <a href="#admin-booking-details" class="drawer-link" data-screen="admin-booking-details">Active Dossier (Juan Dela Cruz)</a>
-      <a href="#admin-calendar" class="drawer-link" data-screen="admin-calendar">Multi-Chapel Calendar</a>
-      <a href="#admin-inventory" class="drawer-link" data-screen="admin-inventory">Inventory Management</a>
-      <a href="#admin-packages" class="drawer-link" data-screen="admin-packages">Package Pricing & Inclusions</a>
-      <a href="#admin-clients" class="drawer-link" data-screen="admin-clients">Client / Arranger Directory</a>
-      <a href="#admin-billing" class="drawer-link" data-screen="admin-billing">Master Billing & Ledger</a>
-      <a href="#admin-reports" class="drawer-link" data-screen="admin-reports">Analytics & Reports</a>
-      <a href="#admin-settings" class="drawer-link" data-screen="admin-settings">Parlor Facility Settings</a>
-      <a href="#admin-login" class="drawer-link" data-screen="admin-login">Staff Login</a>
-    </nav>
-  </div>
-
-  <!-- Flow Step Indicator (Client Arrangement Flow) -->
-  <div class="flow-progress-bar hidden" id="flowProgressBar">
-    <div class="container">
-      <div class="stepper-wrapper">
-        <div class="step-item active" id="step-pkg" data-step="1">
-          <div class="step-circle">1</div>
-          <div class="step-content">
-            <span class="step-title">Package</span>
-            <span class="step-desc" id="stepperPkgName">Traditional</span>
-          </div>
-        </div>
-        <div class="step-line" id="line-1-2"></div>
-        <div class="step-item" id="step-custom" data-step="2">
-          <div class="step-circle">2</div>
-          <div class="step-content">
-            <span class="step-title">Customization</span>
-            <span class="step-desc">Add-ons & Options</span>
-          </div>
-        </div>
-        <div class="step-line" id="line-2-3"></div>
-        <div class="step-item" id="step-sched" data-step="3">
-          <div class="step-circle">3</div>
-          <div class="step-content">
-            <span class="step-title">Schedule</span>
-            <span class="step-desc">Date & Chapel</span>
-          </div>
-        </div>
-        <div class="step-line" id="line-3-4"></div>
-        <div class="step-item" id="step-details" data-step="4">
-          <div class="step-circle">4</div>
-          <div class="step-content">
-            <span class="step-title">Details</span>
-            <span class="step-desc">Deceased Info</span>
-          </div>
-        </div>
-        <div class="step-line" id="line-4-5"></div>
-        <div class="step-item" id="step-family" data-step="5">
-          <div class="step-circle">5</div>
-          <div class="step-content">
-            <span class="step-title">Family</span>
-            <span class="step-desc">Collaboration</span>
-          </div>
-        </div>
-        <div class="step-line" id="line-5-6"></div>
-        <div class="step-item" id="step-summary" data-step="6">
-          <div class="step-circle">6</div>
-          <div class="step-content">
-            <span class="step-title">Summary & Bill</span>
-            <span class="step-desc">Itemized Review</span>
-          </div>
-        </div>
-        <div class="step-line" id="line-6-7"></div>
-        <div class="step-item" id="step-sign" data-step="7">
-          <div class="step-circle">7</div>
-          <div class="step-content">
-            <span class="step-title">Sign-off</span>
-            <span class="step-desc">Digital Authorization</span>
-          </div>
-        </div>
-      </div>
     </div>
   </div>
 
@@ -495,45 +241,85 @@
       </footer>
     </section>
 
-    <!-- SCREEN 2: LOGIN -->
+        <!-- SCREEN 2: CLIENT LOGIN (REALISTIC FULL-SCREEN AUTH) -->
     <section class="screen-view" id="screen-login">
-      <div class="auth-container">
-        <div class="auth-card">
-          <div class="auth-header">
-            <div class="auth-symbol">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L12 22M2 12L22 12"/><circle cx="12" cy="12" r="7" stroke-dasharray="2 2"/></svg>
+      <div class="auth-page-wrapper">
+        <div class="auth-elevated-card">
+          <div class="auth-brand-center">
+            <div class="auth-logo-badge">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                <path d="M12 2L12 22M2 12L22 12"/>
+                <circle cx="12" cy="12" r="7" stroke-dasharray="2 2"/>
+              </svg>
             </div>
-            <h2 class="auth-title">Welcome to RestSync</h2>
-            <p class="auth-subtitle">Sign in to manage or continue your family's funeral arrangements.</p>
+            <div class="auth-portal-pill">Family &amp; Arranger Portal</div>
+            <h1 class="auth-main-title">Sign in to RestSync</h1>
+            <p class="auth-sub-desc">Access your family's active funeral arrangements, collaborate with relatives, and track vigil milestones.</p>
+          </div>
+
+          <!-- Demo Quick Fill Pill -->
+          <div class="auth-demo-box">
+            <div class="auth-demo-text">
+              <strong>Demo Arranger:</strong> Maria Santos
+            </div>
+            <button type="button" class="auth-demo-btn" onclick="fillClientDemoCredentials()">⚡ Autofill Demo</button>
           </div>
 
           <form id="loginForm" class="auth-form" onsubmit="event.preventDefault(); handleLogin();">
             <div class="form-group">
-              <label for="loginEmail" class="form-label">Email Address</label>
-              <input type="email" id="loginEmail" class="form-control" placeholder="e.g. maria.santos@email.com" value="maria.santos@email.com" required>
+              <label for="loginEmail" class="form-label required">Email Address</label>
+              <div class="auth-input-wrap">
+                <span class="auth-input-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 7L2 7"/></svg>
+                </span>
+                <input type="email" id="loginEmail" class="form-control" placeholder="e.g. maria.santos@email.com" value="maria.santos@email.com" required>
+              </div>
             </div>
 
             <div class="form-group">
               <div class="label-row">
-                <label for="loginPassword" class="form-label">Password</label>
-                <a href="#forgot" class="forgot-link" onclick="alert('Password reset link has been dispatched to your email (Demo Mode).')">Forgot Password?</a>
+                <label for="loginPassword" class="form-label required">Password</label>
+                <a href="#forgot" class="forgot-link" onclick="alert('Password reset instructions dispatched to your email (Demo Mode).')">Forgot Password?</a>
               </div>
-              <input type="password" id="loginPassword" class="form-control" placeholder="••••••••" value="password123" required>
+              <div class="auth-input-wrap">
+                <span class="auth-input-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                </span>
+                <input type="password" id="loginPassword" class="form-control" placeholder="••••••••" value="password123" required>
+              </div>
             </div>
 
-            <div class="demo-credential-tip">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-              <span>Demo Account: <strong>Maria Santos</strong> (Pre-filled for seamless testing)</span>
+            <div class="form-group mb-4">
+              <label class="checkbox-label" style="display:flex; align-items:center; gap:8px; font-size:0.82rem; color:var(--text-secondary); cursor:pointer;">
+                <input type="checkbox" checked>
+                <span>Remember this device for 30 days</span>
+              </label>
             </div>
 
             <button type="submit" class="btn btn-primary btn-block btn-lg" id="btnLoginSubmit">
-              <span>Log In</span>
+              <span>Sign In to Family Portal</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
             </button>
           </form>
 
-          <div class="auth-footer">
-            <p>Are you a funeral parlor director / staff?</p>
-            <a href="#admin-login" class="link-btn text-gold" onclick="navigateToScreen('admin-login')">Switch to Staff Portal Sign-in</a>
+          <div class="auth-helpline-notice">
+            <span>Need immediate arrangement assistance?</span>
+            <strong class="block text-navy" style="margin-top:2px;">24/7 Family Care Helpline: (02) 8911-CARE (2273)</strong>
+          </div>
+
+          <div class="auth-bottom-links">
+            <div class="flex-between items-center text-xs">
+              <a href="#landing" class="auth-back-link" onclick="navigateToScreen('landing')">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+                <span>Return to Public Home</span>
+              </a>
+              <a href="#admin-login" class="link-btn text-gold" onclick="navigateToScreen('admin-login')">Staff / Director Portal &rarr;</a>
+            </div>
+
+            <div class="auth-security-badge">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span>256-Bit SSL Encrypted &bull; Data Privacy Act of 2012 (RA 10173) Compliant</span>
+            </div>
           </div>
         </div>
       </div>
@@ -1685,42 +1471,79 @@
          PHASE 3 & 4: ADMIN MANAGEMENT SCREENS (18 to 28)
          ======================================================== -->
 
-    <!-- SCREEN 18: ADMIN LOGIN -->
+        <!-- SCREEN 18: ADMIN LOGIN (REALISTIC ENTERPRISE SECURITY CONSOLE) -->
     <section class="screen-view" id="screen-admin-login">
-      <div class="auth-container">
-        <div class="auth-card admin-auth-card">
-          <div class="auth-header">
-            <div class="auth-symbol bg-gold text-white">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <div class="auth-page-wrapper" style="background: radial-gradient(circle at 50% 15%, #151E27 0%, #0B1118 70%, #06090D 100%);">
+        <div class="auth-elevated-card admin-auth-elevated-card">
+          <div class="auth-brand-center">
+            <div class="auth-logo-badge">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
             </div>
-            <h2 class="auth-title">RestSync Staff Portal</h2>
-            <p class="auth-subtitle">Funeral Parlor Administration & Director Management System</p>
+            <div class="auth-portal-pill" style="color:var(--color-gold); background:rgba(158, 116, 68, 0.2);">Operations &amp; Security Gateway</div>
+            <h1 class="auth-main-title">RestSync Staff Portal</h1>
+            <p class="auth-sub-desc">Authorized access for Funeral Directors, Morticians, and Parlor Management Staff.</p>
+          </div>
+
+          <!-- Demo Quick Fill Pill -->
+          <div class="auth-demo-box">
+            <div class="auth-demo-text">
+              <strong>Director Account:</strong> Francis Carreon
+            </div>
+            <button type="button" class="auth-demo-btn" onclick="fillAdminDemoCredentials()">⚡ Autofill Demo</button>
           </div>
 
           <form onsubmit="event.preventDefault(); handleAdminLogin();">
             <div class="form-group">
-              <label for="adminLoginEmail" class="form-label">Staff Email / Employee ID</label>
-              <input type="email" id="adminLoginEmail" class="form-control" value="admin@restsyncmemorial.ph" required>
+              <label for="adminLoginEmail" class="form-label required">Staff Email / Employee ID</label>
+              <div class="auth-input-wrap">
+                <span class="auth-input-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                </span>
+                <input type="email" id="adminLoginEmail" class="form-control" value="admin@restsync.ph" placeholder="e.g. director@restsync.ph" required>
+              </div>
             </div>
 
             <div class="form-group">
-              <label for="adminLoginPassword" class="form-label">Password</label>
-              <input type="password" id="adminLoginPassword" class="form-control" value="password123" required>
+              <label for="adminLoginPassword" class="form-label required">Security Password</label>
+              <div class="auth-input-wrap">
+                <span class="auth-input-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                </span>
+                <input type="password" id="adminLoginPassword" class="form-control" value="admin123" placeholder="••••••••" required>
+              </div>
             </div>
 
-            <div class="demo-credential-tip admin-credential-tip">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-              <span>Demo Staff: <strong>Francis Carreon (Senior Director)</strong></span>
+            <div class="form-group mb-4">
+              <label class="checkbox-label" style="display:flex; align-items:center; gap:8px; font-size:0.82rem; color:#94A3B8; cursor:pointer;">
+                <input type="checkbox" checked>
+                <span>Remember session on this authorized workstation</span>
+              </label>
             </div>
 
-            <button type="submit" class="btn btn-primary btn-block btn-lg">
-              <span>Sign In to Admin Dashboard</span>
+            <button type="submit" class="btn btn-secondary btn-block btn-lg" style="background:var(--color-gold); color:#151E27; border-color:var(--color-gold); font-weight:700;">
+              <span>Authenticate &amp; Access Dashboard</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
             </button>
           </form>
 
-          <div class="auth-footer">
-            <a href="#landing" class="link-btn text-muted" onclick="navigateToScreen('landing')">← Return to Public Family Portal</a>
+          <div class="auth-helpline-notice">
+            <span style="color:#94A3B8;">Facility Assigned:</span>
+            <strong class="block text-white" style="margin-top:2px;">Quezon City Central Memorial Facility (Hub #01)</strong>
+          </div>
+
+          <div class="auth-bottom-links">
+            <div class="flex-between items-center text-xs">
+              <a href="#landing" class="auth-back-link" onclick="navigateToScreen('landing')">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+                <span>Return to Public Website</span>
+              </a>
+              <a href="#login" class="link-btn text-white" onclick="navigateToScreen('login')">Client Portal Sign-in &rarr;</a>
+            </div>
+
+            <div class="auth-security-badge">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span>Restricted System &bull; Pursuant to RA 10175 (Cybercrime Prevention Act)</span>
+            </div>
           </div>
         </div>
       </div>

@@ -48,6 +48,27 @@ document.addEventListener('DOMContentLoaded', () => {
    ========================================================================== */
 
 function navigateToScreen(screenId) {
+  // Manage Navigation Headers (Hide header completely on Login screens for realistic webapp feel)
+  const appHeader = document.getElementById('appHeader');
+  const adminHeader = document.getElementById('adminHeader');
+  const isAuthScreen = (screenId === 'login' || screenId === 'admin-login');
+
+  if (appHeader) {
+    if (isAuthScreen) {
+      appHeader.classList.add('hidden');
+    } else {
+      appHeader.classList.remove('hidden');
+    }
+  }
+
+  if (adminHeader) {
+    if (screenId === 'admin-login') {
+      adminHeader.classList.add('hidden');
+    } else {
+      adminHeader.classList.remove('hidden');
+    }
+  }
+
   // Update view visibility
   document.querySelectorAll('.screen-view').forEach(view => {
     view.classList.remove('active');
@@ -1712,4 +1733,23 @@ function initEventListeners() {
   if (btnLogout) {
     btnLogout.addEventListener('click', handleLogout);
   }
+}
+
+
+// Helper: Autofill Client Demo Credentials
+function fillClientDemoCredentials() {
+  const emailInput = document.getElementById('loginEmail');
+  const passInput = document.getElementById('loginPassword');
+  if (emailInput) emailInput.value = 'maria.santos@email.com';
+  if (passInput) passInput.value = 'password123';
+  showToast('✓ Loaded Demo Credentials for Maria Santos', 'info');
+}
+
+// Helper: Autofill Admin Demo Credentials
+function fillAdminDemoCredentials() {
+  const emailInput = document.getElementById('adminLoginEmail');
+  const passInput = document.getElementById('adminLoginPassword');
+  if (emailInput) emailInput.value = 'admin@restsync.ph';
+  if (passInput) passInput.value = 'admin123';
+  showToast('✓ Loaded Director Credentials for Francis Carreon', 'info');
 }
